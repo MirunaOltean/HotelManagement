@@ -1,0 +1,48 @@
+﻿<Window x:Class="HotelManagement.Views.OffersVisualization"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HotelManagement.Views"
+        xmlns:ctx="clr-namespace:HotelManagement.ViewModels"
+        d:DataContext="{d:DesignInstance Type=ctx:OffersVisualizationVM}"
+        mc:Ignorable="d"
+        Title="OffersVisualization" Height="450" Width="800">
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="/HotelManagement;Component/Pictures/Rezervation.jpg" Opacity="0.8"/>
+        </Grid.Background>
+        <Label Content="Active Offers !" HorizontalAlignment="Left" VerticalAlignment="Top" Width="291" Height="66" FontSize="36" FontWeight="Bold" FontFamily="Viner Hand ITC" HorizontalContentAlignment="Center" Background="{x:Null}" Foreground="#FFFFCECE"/>
+
+        <!--Save Offer-->
+        <Button Content="Select" HorizontalAlignment="Left" Click="Select_Click" Name="Select" Margin="626,356,0,0" VerticalAlignment="Top" Width="141" Height="40" Foreground="White" FontSize="22">
+            <Button.Background>
+                <SolidColorBrush Color="Black" Opacity="0.8"/>
+            </Button.Background>
+        </Button>
+
+        <!--Cancel Offer-->
+        <Button Content="Cancel" HorizontalAlignment="Left" Click="Cancel_Click" Name="Cancel" Margin="50,356,0,0" VerticalAlignment="Top" Width="141" Height="40" Foreground="White" FontSize="22">
+            <Button.Background>
+                <SolidColorBrush Color="Black" Opacity="0.8"/>
+            </Button.Background>
+        </Button>
+
+
+
+        <!--Lists-->
+        <DataGrid SelectedItem="{Binding SelectedItem}" Name="ListGrid" AutoGenerateColumns="False" Margin="0,71,-0.4,140"
+                  ItemsSource="{Binding OffersList}" IsReadOnly="True" ScrollViewer.VerticalScrollBarVisibility="Visible" ScrollViewer.HorizontalScrollBarVisibility="Disabled" FontSize="20">
+            <DataGrid.Background>
+                <SolidColorBrush Color="Black" Opacity="0.6"/>
+            </DataGrid.Background>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="270"/>
+                <DataGridTextColumn Header="Name" Binding="{Binding StartDate,StringFormat=\{0:dd-MMM-yyyy\}}" Width="140"/>
+                <DataGridTextColumn Header="Name" Binding="{Binding FinishDate,StringFormat=\{0:dd-MMM-yyyy\}}" Width="140"/>
+                <DataGridTextColumn Header="Name" Binding="{Binding TypeRoom}" Width="120"/>
+                <DataGridTextColumn Header="Price (€)" Binding="{Binding TotalPrice}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

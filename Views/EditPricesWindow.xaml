@@ -1,0 +1,89 @@
+﻿<Window x:Class="HotelManagement.Views.EditPricesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HotelManagement.Views"
+        mc:Ignorable="d"
+        xmlns:ctx ="clr-namespace:HotelManagement.ViewModels"
+        d:DataContext="{d:DesignInstance Type=ctx:EditPricesVM}"
+        Title="Edit Prices" Height="450" Width="566.667">
+    <Grid>
+        <Grid.Background>
+            <ImageBrush Opacity="0.6" ImageSource="/HotelManagement;Component/Pictures/FreePictures/Image8.jpg"/>
+        </Grid.Background>
+
+        <!--Buttons-->
+        <WrapPanel Margin="387,10,10,289" RenderTransformOrigin="0.5,0.5">
+            <WrapPanel.Background>
+                <SolidColorBrush Color="Black" Opacity="0.5"/>
+            </WrapPanel.Background>
+            <Button Content="Add New Price" Margin="10,5"  Width="100" Height="30" Click="AddButton_Click"/>
+            <Button Content="Delete Existing Price" Margin="10,0"  Width="136" Height="30" Command="{Binding DeleteCommand}"
+                    CommandParameter="{Binding SelectedItem, ElementName=PricesListGrid}"/>
+            <Button Content="Edit Existing Prices" Margin="10,5"  Width="132" Height="34" Click="EditButton_Click"/>
+        </WrapPanel>
+
+        <!--Add Offer-->
+        <Grid Name="AddPrice" Margin="0,0,224.6,244" Visibility="Hidden">
+            <Grid.Background>
+                <SolidColorBrush Color="Black" Opacity="0.7"/>
+            </Grid.Background>
+            <Label Name="LabelMonth" Content="Month:" FontSize="15" Margin="10,15,229.4,127" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Height="34" Width="96" HorizontalContentAlignment="Center">
+                <Label.Background>
+                    <SolidColorBrush Color="Black" Opacity="0.5"/>
+                </Label.Background>
+            </Label>
+            <TextBox Name="txtMonth" Text="{Binding SelectedItem.Month}" Margin="111,15,43.4,127" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontSize="16" FontWeight="Bold"/>
+
+            <Label Name="LabelTypeRoom" Content="Room Type:" FontSize="15" Margin="10,54,229.4,84" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Height="38" Width="96" HorizontalContentAlignment="Center">
+                <Label.Background>
+                    <SolidColorBrush Color="Black" Opacity="0.5"/>
+                </Label.Background>
+            </Label>
+            <ComboBox SelectedItem="{Binding SelectedItem.TypeRoom}" ItemsSource="{Binding TypesOfRooms}"  HorizontalAlignment="Left" Margin="111,54,0,0" VerticalAlignment="Top" Width="181" Height="38" FontSize="16" SelectedIndex="0">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <ComboBoxItem Content="{Binding}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <Label Name="LabelPrice" Content="Price:" FontSize="15" Margin="10,97,229.4,44" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Height="35" Width="96" HorizontalContentAlignment="Center">
+                <Label.Background>
+                    <SolidColorBrush Color="Black" Opacity="0.5"/>
+                </Label.Background>
+            </Label>
+            <TextBox Name="txtprice" Text="{Binding SelectedItem.Price}" Margin="111,97,105.4,44" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontSize="16" FontWeight="Bold"/>
+
+            <Button Content="Add" HorizontalAlignment="Left" Name="Add" Margin="267,119,0,0" VerticalAlignment="Top" Width="58" Height="47" Foreground="White"
+                 Command="{Binding AddCommand}" CommandParameter="{Binding SelectedItem}">
+                <Button.Background>
+                    <SolidColorBrush Color="Black" Opacity="0.8"/>
+                </Button.Background>
+            </Button>
+        </Grid>
+
+        <!--Edit Offer-->
+        <Button Visibility="Hidden" Content="Save" HorizontalAlignment="Left" Name="Save" Margin="446,375,0,0" VerticalAlignment="Top" Width="104" Height="35" Foreground="White"
+                 Command="{Binding SaveCommand}">
+            <Button.Background>
+                <SolidColorBrush Color="Black" Opacity="0.8"/>
+            </Button.Background>
+        </Button>
+
+        <!--Lists--> 
+        <DataGrid Name="PricesListGrid" AutoGenerateColumns="False" Margin="0,266,175,0"
+                  ItemsSource="{Binding PricesList}" IsReadOnly="True" ScrollViewer.VerticalScrollBarVisibility="Visible" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <DataGrid.Background>
+                <SolidColorBrush Color="Black" Opacity="0.7"/>
+            </DataGrid.Background>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Month" Binding="{Binding Month}" Width="130"/>
+                <DataGridTextColumn Header="Type Room" Binding="{Binding TypeRoom}" Width="130"/>
+                <DataGridTextColumn Header="Price (€)" Binding="{Binding Price}" Width="90"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+    </Grid>
+</Window>

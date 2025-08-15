@@ -1,0 +1,63 @@
+﻿<Window x:Class="HotelManagement.Views.NewUserWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HotelManagement.Views"
+        xmlns:ctx="clr-namespace:HotelManagement.ViewModels" 
+        xmlns:c="clr-namespace:HotelManagement.Converters"
+        d:DataContext="{d:DesignInstance Type=ctx:NewUserVM}"
+        mc:Ignorable="d"
+        Name="wind"
+        Title="NewUserWindow" Height="450" Width="628.39">
+    <Window.Resources>
+        <c:CreateAccountConverter x:Key="createConvert" />
+    </Window.Resources>
+    <Grid>
+        <Grid.Background>
+            <ImageBrush Opacity="0.5" ImageSource="/HotelManagement;Component/Pictures/NewUser.jpg"/>
+        </Grid.Background>
+     
+        <!--Labels-->
+        <Label Content="Create Account" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" Width="437" Height="61" FontSize="40" FontWeight="Bold" FontFamily="Ravie" HorizontalContentAlignment="Center" Background="{x:Null}" Foreground="#FFD10707"/>
+        <Label Content="First   Name:" HorizontalAlignment="Left" Margin="101,82,0,0" VerticalAlignment="Top" Height="42" Width="171" Background="{x:Null}" Foreground="#FF080303" FontSize="24" FontFamily="Showcard Gothic"/>
+        <Label Content="Last   Name:" HorizontalAlignment="Left" Margin="96,141,0,0" VerticalAlignment="Top" Height="48" Width="171" Background="{x:Null}" Foreground="#FF080303" FontSize="24" FontFamily="Showcard Gothic"/>
+        <Label Content="Password:" HorizontalAlignment="Left" Margin="96,212,0,0" VerticalAlignment="Top" Height="42" Width="171" Background="{x:Null}" Foreground="#FF080303" FontSize="24" FontFamily="Showcard Gothic"/>
+        <Label Content="Person Type:" HorizontalAlignment="Left" Margin="96,276,0,0" VerticalAlignment="Top" Height="50" Width="171" Background="{x:Null}" Foreground="#FF080303" FontSize="24" FontFamily="Showcard Gothic"/>
+
+
+        <TextBox Name="FirstName" Text="{Binding CurrentPerson.FirstName}"  HorizontalAlignment="Left" Height="48" Margin="272,76,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="259" FontSize="26" HorizontalContentAlignment="Center" Foreground="Black" FontWeight="Bold" FontFamily="Sylfaen" Background="{x:Null}" BorderBrush="#FF030509"/>
+        <TextBox Name="LastName" Text="{Binding CurrentPerson.LastName}" HorizontalAlignment="Left" Height="48" Margin="272,141,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="259" FontSize="26" HorizontalContentAlignment="Center" Foreground="Black" FontWeight="Bold" FontFamily="Sylfaen" Background="{x:Null}" BorderBrush="#FF030509"/>
+        <PasswordBox Name="Pass" PasswordChanged="Pass_PasswordChanged"  HorizontalAlignment="Left" Margin="272,212,0,0" VerticalAlignment="Top" Height="42" Width="259" Background="{x:Null}" BorderBrush="#FF030509" FontFamily="Sylfaen" FontWeight="Bold" FontSize="26" HorizontalContentAlignment="Center"/>
+        
+        <ComboBox SelectedItem="{Binding CurrentPerson.Type}" Name="types"  ItemsSource="{Binding PersonTypes}"  HorizontalAlignment="Left" Margin="272,276,0,0" VerticalAlignment="Top" Width="259" Height="50" SelectedIndex="0" FontSize="25" HorizontalContentAlignment="Center">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <ComboBoxItem Content="{Binding}"/>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+
+
+
+        <Button Name="Create" Command="{Binding CreateCommand}"  Content="Create Account" Margin="419,361,37.6,20" FontSize="14" FontFamily="Snap ITC" BorderBrush="Black">
+            <Button.CommandParameter>
+                <MultiBinding Converter="{StaticResource createConvert}">
+                    <Binding Path="CurrentPerson"/>
+                    <Binding ElementName="wind"/>
+                </MultiBinding>
+            </Button.CommandParameter>
+            <Button.Background>
+                <SolidColorBrush Color="Black" Opacity="0.5"/>
+            </Button.Background>
+        </Button>
+        
+        <Button Name="Cancel" Click="Cancel_Click" Content="Cancel" Margin="24,362,436.6,20" FontSize="16" FontFamily="Snap ITC" BorderBrush="#FF030509">
+            <Button.Background>
+                <SolidColorBrush Color="Black" Opacity="0.5"/>
+            </Button.Background>
+        </Button>
+
+    </Grid>
+</Window>

@@ -1,0 +1,111 @@
+﻿<Window x:Class="HotelManagement.Views.EditOffersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HotelManagement.Views"
+        xmlns:ctx ="clr-namespace:HotelManagement.ViewModels"
+        d:DataContext="{d:DesignInstance Type=ctx:EditOffersVM}"
+        mc:Ignorable="d"
+        Title="Edit Offers" Height="450" Width="542">
+    <Grid>
+        <Grid.Background>
+            <ImageBrush Opacity="0.6" ImageSource="/HotelManagement;Component/Pictures/FreePictures/Image8.jpg"/>
+        </Grid.Background>
+     
+        
+        <!--Buttons-->
+        <WrapPanel Margin="369,10,10,289" RenderTransformOrigin="0.5,0.5">
+            <WrapPanel.Background>
+                <SolidColorBrush Color="Black" Opacity="0.5"/>
+            </WrapPanel.Background>
+            <Button Content="Add New Offer" Margin="10,5"  Width="100" Height="30" Click="AddButton_Click"/>
+            <Button Content="Delete Existing Offer" Margin="10,0"  Width="136" Height="30" Command="{Binding DeleteCommand}"
+                    CommandParameter="{Binding SelectedItem, ElementName=OffersListGrid}"/>
+            <Button Content="Edit Existing Offers" Margin="10,5"  Width="132" Height="34" Click="EditButton_Click"/>
+        </WrapPanel>
+
+        <!--Add Offer-->
+        <Grid Name="AddOffer" Margin="0,0,172,174" Visibility="Hidden">
+            <Grid.Background>
+                <SolidColorBrush Color="Black" Opacity="0.7"/>
+            </Grid.Background>
+            <Label Name="LabelName" Content="Name:" FontSize="15" Margin="10,15,258,197" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Height="34" Width="96" HorizontalContentAlignment="Center">
+                <Label.Background>
+                    <SolidColorBrush Color="Black" Opacity="0.5"/>
+                </Label.Background>
+            </Label>
+            <TextBox Name="txtname" Text="{Binding SelectedItem.Name}" Margin="111,15,43,193" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontSize="16" FontWeight="Bold"/>
+
+            <Label Name="LabelStartDate" Content="Start Date:" FontSize="15" Margin="10,69,258,143" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Height="34" Width="96" HorizontalContentAlignment="Center">
+                <Label.Background>
+                    <SolidColorBrush Color="Black" Opacity="0.5"/>
+                </Label.Background>
+            </Label>
+            <Label Name="LabelFinishDate" Content="Finish Date:" FontSize="15" Margin="10,107,258,105" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Height="34" Width="96" HorizontalContentAlignment="Center">
+                <Label.Background>
+                    <SolidColorBrush Color="Black" Opacity="0.5"/>
+                </Label.Background>
+            </Label>
+
+            <Viewbox HorizontalAlignment="Left" Width="165" Margin="111,58,0,143">
+                <DatePicker Name="StartDate" SelectedDate="{Binding SelectedItem.StartDate}" Width="114"/>
+            </Viewbox>
+            <Viewbox HorizontalAlignment="Left" Width="165" Margin="111,103,0,103">
+                <DatePicker Name="EndDate" SelectedDate="{Binding SelectedItem.FinishDate}" Width="114"/>
+            </Viewbox>
+
+            <Label Name="LabelTypeRoom" Content="Room Type:" FontSize="15" Margin="10,146,258,62" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Height="38" Width="96" HorizontalContentAlignment="Center">
+                <Label.Background>
+                    <SolidColorBrush Color="Black" Opacity="0.5"/>
+                </Label.Background>
+            </Label>
+            <ComboBox SelectedItem="{Binding SelectedItem.TypeRoom}" ItemsSource="{Binding TypesOfRooms}"  HorizontalAlignment="Left" Margin="111,146,0,0" VerticalAlignment="Top" Width="165" Height="38" FontSize="16" SelectedIndex="0">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <ComboBoxItem Content="{Binding}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <Label Name="LabelPrice" Content="Price:" FontSize="15" Margin="10,189,258,22" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Height="35" Width="96" HorizontalContentAlignment="Center">
+                <Label.Background>
+                    <SolidColorBrush Color="Black" Opacity="0.5"/>
+                </Label.Background>
+            </Label>
+            <TextBox Name="txtprice" Text="{Binding SelectedItem.TotalPrice}" Margin="111,189,88,22" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontSize="16" FontWeight="Bold"/>
+
+            <Button Content="Add" HorizontalAlignment="Left" Name="Add" Margin="296,189,0,0" VerticalAlignment="Top" Width="58" Height="47" Foreground="White"
+                 Command="{Binding AddCommand}" CommandParameter="{Binding SelectedItem}">
+                <Button.Background>
+                    <SolidColorBrush Color="Black" Opacity="0.8"/>
+                </Button.Background>
+            </Button>
+        </Grid>
+
+        <!--Edit Offer-->
+        <Button Visibility="Hidden" Content="Save" HorizontalAlignment="Left" Name="Save" Margin="422,211,0,0" VerticalAlignment="Top" Width="104" Height="35" Foreground="White"
+                 Command="{Binding SaveCommand}">
+            <Button.Background>
+                <SolidColorBrush Color="Black" Opacity="0.8"/>
+            </Button.Background>
+        </Button>
+
+
+        <!--Lists-->
+        <DataGrid Name="OffersListGrid" AutoGenerateColumns="False" Margin="0,251,0,0"
+                  ItemsSource="{Binding OffersList}" IsReadOnly="True" ScrollViewer.VerticalScrollBarVisibility="Visible" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <DataGrid.Background>
+                <SolidColorBrush Color="Black" Opacity="0.7"/>
+            </DataGrid.Background>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="140"/>
+                <DataGridTextColumn Header="Start Date" Binding="{Binding StartDate, StringFormat=\{0:dd-MMM-yyyy\}}" Width="100"/>
+                <DataGridTextColumn Header="Finish Date" Binding="{Binding FinishDate, StringFormat=\{0:dd-MMM-yyyy\}}" Width="100"/>
+                <DataGridTextColumn Header="Type Room" Binding="{Binding TypeRoom}" Width="100"/>
+                <DataGridTextColumn Header="Price (€)" Binding="{Binding TotalPrice}" Width="60"/>
+            </DataGrid.Columns>
+        </DataGrid>
+   
+    </Grid>
+</Window>

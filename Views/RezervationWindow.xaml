@@ -1,0 +1,79 @@
+﻿<Window x:Class="HotelManagement.Views.RezervationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HotelManagement.Views"
+        xmlns:ctx="clr-namespace:HotelManagement.ViewModels"
+        xmlns:c="clr-namespace:HotelManagement.Converters" d:DataContext="{d:DesignInstance Type=ctx:RezervationVM}"
+        mc:Ignorable="d"
+      
+        Title="Rezervation" Height="498.971" Width="1015.735">
+    <Window.Resources>
+        <c:DatesConverter x:Key="datesConvert" />
+    </Window.Resources>
+    <Grid Margin="4,1,-0.4,0.6" RenderTransformOrigin="0.5,0.5">
+        <Grid.Background>
+            <ImageBrush Opacity="0.6" ImageSource="/HotelManagement;Component/Pictures/Rezervation.jpg"/>
+        </Grid.Background>
+
+        <Label Content="Check-in" HorizontalAlignment="Left" Margin="10,24,0,0" VerticalAlignment="Top" Height="36" Width="240" FontSize="22" HorizontalContentAlignment="Center" Background="#FFFFE2E2" FontFamily="Stencil"/>
+        <Label Content="{Binding CurrentRezervation.StartDate, StringFormat=\{0:dd-MMM-yyyy\}}" HorizontalAlignment="Left" Margin="10,60,0,0" VerticalAlignment="Top" Height="38" Width="240" FontSize="22" HorizontalContentAlignment="Center" Background="{x:Null}" FontFamily="Stencil"/>
+        <Label Content="Check-out" HorizontalAlignment="Left" Margin="10,103,0,0" VerticalAlignment="Top" Height="45" Width="240" FontSize="22" HorizontalContentAlignment="Center" Background="#FFFFE2E2" FontFamily="Stencil"/>
+        <Label Content="{Binding CurrentRezervation.FinishDate, StringFormat=\{0:dd-MMM-yyyy\}}" HorizontalAlignment="Left" Margin="10,148,0,0" VerticalAlignment="Top" Height="37" Width="235" FontSize="22" HorizontalContentAlignment="Center" Background="{x:Null}" FontFamily="Stencil" RenderTransformOrigin="0.5,0.5"/>
+
+        <Grid Name="rooms" Margin="306,0,286,256">
+            <Label Content="Single Room" HorizontalAlignment="Left" Margin="10,20,0,0" VerticalAlignment="Top" Height="74" Width="233" FontSize="28" FontFamily="Segoe UI Black"/>
+            <Label Content="Double Room" HorizontalAlignment="Left" Margin="10,90,0,0" VerticalAlignment="Top" Height="50" Width="233" FontSize="28" FontFamily="Segoe UI Black"/>
+            <Label Content="Apartment" HorizontalAlignment="Left" Margin="10,140,0,0" VerticalAlignment="Top" Height="58" Width="233" FontSize="28" FontFamily="Segoe UI Black"/>
+
+            <ComboBox SelectedItem="{Binding SelectedRooms[0]}" Name="single" ItemsSource="{Binding FreeRooms[0].Item2}"  HorizontalAlignment="Left" Margin="243,20,0,0" VerticalAlignment="Top" Width="53" Height="50" FontSize="16" SelectedIndex="0">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <ComboBoxItem Content="{Binding}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ComboBox SelectedItem="{Binding SelectedRooms[1]}" Name="doubl" ItemsSource="{Binding FreeRooms[1].Item2}"  HorizontalAlignment="Left" Margin="248,90,0,0" VerticalAlignment="Top" Width="53" Height="50" SelectedIndex="0" FontSize="16">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <ComboBoxItem Content="{Binding}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ComboBox SelectedItem="{Binding SelectedRooms[2]}" Name="apartment"  ItemsSource="{Binding FreeRooms[2].Item2}"  HorizontalAlignment="Left" Margin="248,152,0,0" VerticalAlignment="Top" Width="53" Height="50" SelectedIndex="0" FontSize="16">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <ComboBoxItem Content="{Binding}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </Grid>
+
+        <Label Visibility="Collapsed" Name="Offertype" Content="Room Type:" HorizontalAlignment="Left" Margin="352,103,0,0" VerticalAlignment="Top" Height="58" Width="233" FontSize="28" FontFamily="Segoe UI Black"/>
+        <Label Visibility="Collapsed" Name="OfferRoom" HorizontalAlignment="Left" Margin="585,103,0,0" VerticalAlignment="Top" Height="58" Width="233" FontSize="28" FontFamily="Segoe UI Black"/>
+
+
+        <Label Content="Additional Services" Margin="0,198,705,227" Background="{x:Null}" FontSize="24" FontFamily="Snap ITC" />
+        <WrapPanel  Margin="10,246,623,10" RenderTransformOrigin="0.5,0.5">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding AdditionalServices}" Width="374" FontSize="18">
+                    <ItemsControl.Background>
+                        <SolidColorBrush Color="Black" Opacity="0.6"/>
+                    </ItemsControl.Background>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox PreviewMouseUp="CheckBox_PreviewMouseUp" Content="{Binding Name}" FontSize="22" HorizontalContentAlignment="Center" ScrollViewer.CanContentScroll="True" UseLayoutRounding="False" RenderTransformOrigin="0.5,0.5"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </WrapPanel>
+
+
+        <Button Content="Cancel" Click="Cancel_Click" HorizontalAlignment="Left" Margin="428,390,0,0" VerticalAlignment="Top" Width="176" Height="44" Background="{x:Null}" FontSize="24" FontFamily="Segoe UI Black" BorderBrush="Black" FontWeight="Bold"/>
+
+        <Button Content="Finish Rezervation" Click="Button_Click" HorizontalAlignment="Left" Margin="726,390,0,0" VerticalAlignment="Top" Width="251" Height="44" Background="{x:Null}" FontSize="24" FontFamily="Segoe UI Black" BorderBrush="Black"/>
+        <Label Content="{Binding CurrentRezervation.TotalPrice}" ContentStringFormat="Total Price {0}€" HorizontalAlignment="Left" Margin="428,273,0,0" VerticalAlignment="Top" Height="61" Width="333" FontSize="32" FontFamily="Segoe UI Black" BorderBrush="Black" Background="{x:Null}"/>
+    </Grid>
+</Window>
